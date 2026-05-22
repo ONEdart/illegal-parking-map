@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Illegal Parking Map</title>
+  <meta name="description" content="Admin login page for Illegal Parking Map." />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../media/icons/favicon.png" type="image/png" />
+</head>
+<body>
+  <!-- =========== Header & Navigation =========== -->
+  <header class="site-header">
+    <div class="container flex align-items-center justify-between">
+      <div class="logo">
+        <a href="../index.html" class="logo-link flex align-items-center">
+          <span class="logo-text">Illegal Parking Map</span>
+        </a>
+      </div>
+
+      <!-- Mobile Nav Toggle -->
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation"
+        aria-controls="main-nav"
+        aria-expanded="false"
+      >
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========== Main Content =========== -->
+  <main class="site-main flex flex-column" style="flex: 1;">
+    <div
+      class="container flex flex-column align-items-center justify-between"
+      style="min-height: 70vh;"
+    >
+      <section
+        class="login-section"
+        style="width: 100%; max-width: 400px; margin-top: 3rem;"
+      >
+        <h1 class="page-title text-center mb-md">Admin Login</h1>
+        <form id="login-form" class="contribute-form" novalidate>
+          <!-- Email Input -->
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              placeholder="admin@example.com"
+              required
+              class="form-input coords-input"
+              autocomplete="username"
+            />
+          </div>
+
+          <!-- Password Input -->
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="••••••••"
+              required
+              class="form-input coords-input"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <!-- Error Message -->
+          <p
+            id="login-error"
+            class="hidden"
+            role="alert"
+            style="color: var(--danger-color); font-size: 0.9rem; margin-top: 0.5rem;"
+          ></p>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="btn btn-primary submit-btn"
+            style="width: 100%;"
+          >
+            Log In
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========== Footer (Sticky) =========== -->
+  <footer class="site-footer">
+    <div class="container flex align-items-center justify-between">
+      <div class="footer-links flex gap-md">
+        <a href="../README.md" class="footer-link">Documentation</a>
+        <a href="../LICENSE" class="footer-link">License</a>
+        <a
+          href="https://github.com/pakelcomedy/illegal-parking-map"
+          class="footer-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub Repo</a
+        >
+      </div>
+      <p class="footer-text">&copy; 2025 Illegal Parking Map. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =========== Scripts =========== -->
+  <!-- 1) Firebase “compat” SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+  <!-- 2) Initialize Firebase (firebase.js) -->
+  <script src="../assets/js/firebase.js"></script>
+
+  <!-- 3) ONLY login.js here (remove admin.js!) -->
+  <script src="../assets/js/login.js"></script>
+</body>
+</html>

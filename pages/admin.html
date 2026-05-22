@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Illegal Parking Map</title>
+  <meta name="description" content="Admin panel to manage and moderate illegal parking reports.">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../media/icons/favicon.png" type="image/png" />
+</head>
+<body>
+  <!-- =========== Header & Navigation =========== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <a href="../index.html" class="logo-link">
+          <span class="logo-text">Illegal Parking Map</span>
+        </a>
+      </div>
+
+      <!-- Mobile Nav Toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========== Main Content =========== -->
+  <main class="site-main">
+    <div class="container">
+      <section class="admin-header-section">
+        <h1 class="page-title">Admin Dashboard</h1>
+        <button id="logout-btn" class="btn btn-secondary logout-btn">Logout</button>
+      </section>
+
+      <!-- =========== Filter & Search Controls =========== -->
+      <section class="admin-filters">
+        <form id="admin-filter-form" class="filter-form">
+          <div class="filter-group">
+            <label for="admin-filter-status">Filter by Status:</label>
+            <select id="admin-filter-status" name="status" class="filter-select">
+              <option value="all">All</option>
+              <option value="reported">Reported</option>
+              <option value="verified">Verified</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="admin-search-keyword">Search Keyword:</label>
+            <input
+              type="text"
+              id="admin-search-keyword"
+              name="keyword"
+              placeholder="e.g., street name, license plate..."
+              class="filter-input"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary filter-btn">Apply</button>
+        </form>
+      </section>
+
+      <!-- =========== Reports Table =========== -->
+      <section class="admin-table-section">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Date Reported</th>
+              <th>Photo</th>
+              <th>Location (Lat, Lng)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reports-table-body">
+            <!-- JS will populate rows here -->
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========== Confirm Action Modal =========== -->
+  <div class="modal" id="confirm-modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="confirm-modal-close" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <h2 id="confirm-modal-title">Confirm Action</h2>
+        <p id="confirm-modal-text">Are you sure you want to perform this action?</p>
+        <div class="modal-actions">
+          <button id="confirm-action-btn" class="btn btn-danger">Yes, Proceed</button>
+          <button id="cancel-action-btn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== Toast Notification =========== -->
+  <!-- <div class="toast-container" id="toast-container">
+    <div class="toast" id="toast-message">
+      <p id="toast-text"></p>
+      <button class="toast-close" id="toast-close" aria-label="Close Toast">&times;</button>
+    </div>
+  </div> -->
+
+  <!-- =========== Footer =========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../README.md" class="footer-link">Documentation</a>
+        <a href="../LICENSE" class="footer-link">License</a>
+        <a href="https://github.com/pakelcomedy/illegal-parking-map" class="footer-link" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+      <p class="footer-text">&copy; 2025 Illegal Parking Map. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =========== Firebase SDKs (compat) =========== -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+  <!-- =========== Inisialisasi Firebase (firebase.js) =========== -->
+  <script src="../assets/js/firebase.js"></script>
+
+  <!-- =========== Leaflet JS (tanpa integrity/crossorigin) =========== -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- =========== Skrip Admin Dashboard (admin.js) =========== -->
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

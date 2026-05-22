@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Illegal Parking Map</title>
+  <meta name="description" content="Interactive map to report and view illegal parking spots.">
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="media/icons/favicon.png" type="image/png" />
+
+  <style>
+    /* Pastikan #map punya tinggi agar peta terlihat */
+    #map {
+      height: 500px;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- =========== Header & Navigation =========== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html" class="logo-link">
+          <span class="logo-text">Illegal Parking Map</span>
+        </a>
+      </div>
+      <!-- Mobile Nav Toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========== Main Content =========== -->
+  <main class="site-main">
+    <div class="container">
+      <!-- Map & Info Section -->
+      <section class="map-section">
+        <!-- Map Container -->
+        <div id="map" class="map-container">
+          <!-- Leaflet will inject map tiles here -->
+        </div>
+        <!-- Info Panel -->
+        <aside class="info-panel">
+          <h2 class="info-title">Welcome to Illegal Parking Map</h2>
+          <p class="info-text">
+            View all reported illegal parking spots in the city. Click on a marker to see details. If you'd like to add a new report, click 
+            <a href="pages/contribute.html" class="inline-link">Contribute</a>. Admins can manage reports via 
+            <a href="pages/admin.html" class="inline-link">Admin</a>.
+          </p>
+<!-- Filter Controls -->
+          <div class="filter-controls">
+            <h3 class="filter-title">Filter Reports</h3>
+            <form id="filter-form">
+              <div class="filter-group">
+                <label for="filter-status">Status:</label>
+                <select id="filter-status" name="status" class="filter-select">
+                  <option value="all">All</option>
+                  <option value="reported">Reported</option>
+                  <option value="verified">Verified</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <span class="date-range-label">Date Range:</span>
+                <label for="filter-start-date" class="visually-hidden">Start Date</label>
+                <input
+                  type="date"
+                  id="filter-start-date"
+                  name="start_date"
+                  class="filter-date"
+                  aria-label="Start Date"
+                />
+                <span class="date-separator">—</span>
+                <label for="filter-end-date" class="visually-hidden">End Date</label>
+                <input
+                  type="date"
+                  id="filter-end-date"
+                  name="end_date"
+                  class="filter-date"
+                  aria-label="End Date"
+                />
+              </div>
+              <button type="submit" class="btn btn-primary filter-btn">
+                Apply Filters
+              </button>
+            </form>
+          </div>
+        </aside>
+      </section>
+
+      <!-- =========== Modal Templates =========== -->
+      <!-- Report Detail Modal -->
+      <div class="modal" id="report-modal" aria-hidden="true">
+        <div class="modal-content">
+          <button
+            class="modal-close"
+            id="report-modal-close"
+            aria-label="Close"
+          >&times;</button>
+          <div class="modal-body">
+            <h2 id="modal-title">Report Details</h2>
+            <p>
+              <strong>Description:</strong>
+              <span id="modal-description"></span>
+            </p>
+            <p>
+              <strong>Status:</strong>
+              <span id="modal-status"></span>
+            </p>
+            <p>
+              <strong>Reported At:</strong>
+              <span id="modal-date"></span>
+            </p>
+            <div class="modal-photo-container">
+              <img
+                id="modal-photo"
+                src=""
+                alt="Reported Photo"
+                class="modal-photo"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification Toast (Hidden by Default) -->
+      <!-- <div class="toast-container" id="toast-container">
+        <div class="toast" id="toast-message">
+          <p id="toast-text"></p>
+          <button
+            class="toast-close"
+            id="toast-close"
+            aria-label="Close Toast"
+          >&times;</button>
+        </div>
+      </div>
+    </div> -->
+  </main>
+
+  <!-- =========== Footer =========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="README.md" class="footer-link">Documentation</a>
+        <a href="LICENSE" class="footer-link">License</a>
+        <a
+          href="https://github.com/pakelcomedy/illegal-parking-map"
+          class="footer-link"
+          target="_blank"
+          rel="noopener"
+          >GitHub Repo</a
+        >
+      </div>
+      <p class="footer-text">&copy; 2025 Illegal Parking Map. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =========== Firebase SDKs =========== -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+  <!-- =========== Leaflet JS =========== -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- =========== Custom JS Files =========== -->
+  <script src="assets/js/firebase.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

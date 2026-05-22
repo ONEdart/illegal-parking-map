@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contribute | Illegal Parking Map</title>
+  <meta name="description" content="Add a new illegal parking report with description, photo, and location.">
+
+  <!-- Leaflet CSS -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="../media/icons/favicon.png" type="image/png" />
+</head>
+<body>
+  <!-- =========== Header & Navigation =========== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <a href="../index.html" class="logo-link">
+          <span class="logo-text">Illegal Parking Map</span>
+        </a>
+      </div>
+      <!-- Mobile Nav Toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========== Main Content =========== -->
+  <main class="site-main">
+    <div class="container">
+      <h1 class="page-title">Contribute a New Illegal Parking Report</h1>
+      <p class="page-description">
+        Click on the map to choose the location of the illegal parking spot. Fill in the details below, attach a photo, and submit. Your report will be reviewed by an admin shortly.
+      </p>
+
+      <!-- =========== Map & Form Section =========== -->
+      <section class="map-form-section">
+        <!-- Map Container -->
+        <div id="contribute-map" class="map-container small-map"></div>
+
+        <!-- Contribution Form -->
+        <form id="contribute-form" class="contribute-form">
+          <div class="form-group">
+            <label for="report-description">Description</label>
+            <textarea
+              id="report-description"
+              name="description"
+              rows="4"
+              placeholder="Describe the illegal parking (e.g., location details, license plate, time, etc.)"
+              required
+              class="form-textarea"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="report-photo">Photo (optional)</label>
+            <input
+              type="file"
+              id="report-photo"
+              name="photo"
+              accept="image/png, image/jpeg"
+              class="form-file-input"
+            />
+            <small class="form-note">Max file size: 5MB. JPG or PNG only.</small>
+            <div id="photo-preview" class="photo-preview hidden">
+              <img id="preview-img" src="" alt="Photo Preview" class="preview-img" />
+              <button type="button" id="remove-photo" class="btn remove-photo-btn">Remove</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="location-coordinates">Location Coordinates</label>
+            <div class="coords-inputs">
+              <input
+                type="text"
+                id="location-lat"
+                name="latitude"
+                placeholder="Latitude"
+                readonly
+                required
+                class="form-input coords-input"
+              />
+              <input
+                type="text"
+                id="location-lng"
+                name="longitude"
+                placeholder="Longitude"
+                readonly
+                required
+                class="form-input coords-input"
+              />
+            </div>
+            <small class="form-note">
+              Click on the map to automatically fill latitude and longitude.
+            </small>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">Submit Report</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========== Toast Notification =========== -->
+  <!-- <div class="toast-container" id="toast-container">
+    <div class="toast" id="toast-message">
+      <p id="toast-text"></p>
+      <button class="toast-close" id="toast-close" aria-label="Close Toast">&times;</button>
+    </div>
+  </div> -->
+
+  <!-- =========== Footer =========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../README.md" class="footer-link">Documentation</a>
+        <a href="../LICENSE" class="footer-link">License</a>
+        <a href="https://github.com/pakelcomedy/illegal-parking-map" class="footer-link" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+      <p class="footer-text">&copy; 2025 Illegal Parking Map. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =========== Firebase SDKs =========== -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+  <!-- =========== Leaflet JS =========== -->
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- =========== Custom JS Files =========== -->
+  <script src="../assets/js/firebase.js"></script>
+  <script src="../assets/js/contribute.js"></script>
+</body>
+</html>
